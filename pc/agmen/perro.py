@@ -49,11 +49,14 @@ def cargar_agmen():
     if not hasattr(agmen, "Node"):
         # pc/agmen/ (esta carpeta) se puede importar como "agmen" si el de verdad no está instalado
         sys.exit("Falta Agmen (se encontró la carpeta pc/agmen/, no el paquete): pip install agmen")
+    # Agmen 0.14: perfiles en robot.toml (real y sim en un solo archivo); 0.13: MuxEstado y [[web.command]].
+    version = getattr(agmen, "__version__", "0")
     try:
-        from agmen.msgs import MuxEstado   # noqa: F401 — Agmen 0.13: quién manda y [[web.command]]
-    except ImportError:
-        sys.exit(f"Arca9 necesita Agmen 0.13 o más nuevo (tienes {getattr(agmen, '__version__', '?')}): "
-                 "pip install -U agmen")
+        numeros = tuple(int(x) for x in version.split(".")[:2])
+    except ValueError:
+        numeros = (0, 0)
+    if numeros < (0, 14):
+        sys.exit(f"Arca9 necesita Agmen 0.14 o más nuevo (tienes {version}): pip install -U agmen")
     agmen.ensure_utf8_output()
     return agmen, agmen.load(MENSAJES)
 

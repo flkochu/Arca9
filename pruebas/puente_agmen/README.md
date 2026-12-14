@@ -18,7 +18,7 @@ Prueban `pc/agmen/` (el puente entre Arca9 y Agmen) sin el perro, en cuatro part
    que una pata en espejo con sus signos dé los grados en espejo, que las tres poses queden a 5° o
    más de los límites, y que la interpolación de `poses.py` no pase de `--vel` y empiece y termine
    sin velocidad.
-3. **El robot completo** con `agmen run pc/agmen/robot_simulado.toml` (procesos de verdad, hub, mux y
+3. **El robot completo** con `agmen run pc/agmen/robot.toml --sim` (procesos de verdad, hub, mux y
    panel):
    - `/arca9/articulaciones` a ~50 Hz;
    - el perro llega a "parado";

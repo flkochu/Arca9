@@ -9,7 +9,7 @@ Cuatro partes:
      tarde o dañadas, y D al cerrar. Todo lo que sale por el "USB" se revisa línea por línea.
   2. Las patas y las poses: las 4 patas medidas con sus signos, archivos de patas mal hechos,
      poses dentro de los límites y la interpolación de poses.py.
-  3. El robot completo con `agmen run pc/agmen/robot_simulado.toml` (procesos de verdad, hub, mux
+  3. El robot completo con `agmen run pc/agmen/robot.toml --sim` (procesos de verdad, hub, mux
      y panel): 50 Hz, el perro llega a la pose, los botones "Poses" del panel, otra entrada del
      mux le gana a poses.py sin saltos (MuxEstado), watchdog al apagar poses y D al apagar el
      puente.
@@ -472,7 +472,7 @@ class Robot:
         self.lineas = []
         env = dict(os.environ, NO_COLOR="1")
         self.proc = subprocess.Popen(
-            [sys.executable, "-m", "agmen", "run", os.path.join(AGMEN_DIR, "robot_simulado.toml"), "--no-browser",
+            [sys.executable, "-m", "agmen", "run", os.path.join(AGMEN_DIR, "robot.toml"), "--sim", "--no-browser",
              "--http", f"127.0.0.1:{self.http}"],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", env=env,
             start_new_session=(os.name != "nt"),
@@ -557,7 +557,16 @@ def hub_ocupado():
 
 
 def parte_robot():
-    seccion("3. el robot completo: agmen run pc/agmen/robot_simulado.toml")
+    seccion("3. el robot completo: agmen run pc/agmen/robot.toml --sim")
+    # Los dos perfiles del mismo robot.toml (Agmen 0.14): el real habla con el puerto, el sim con la ESP32 falsa.
+    from agmen.run import load_config
+    toml = os.path.join(AGMEN_DIR, "robot.toml")
+    for perfil, bandera in (("real", "--port"), ("sim", "--simulado")):
+        cfg = load_config(toml, perfil)
+        cmds = {n.name: " ".join(n.cmd) if isinstance(n.cmd, list) else str(n.cmd) for n in cfg.nodes}
+        ok = all(k in cmds and bandera in cmds[k] for k in ("puente", "poses" if perfil == "sim" else "puente"))
+        revisa(ok and cfg.clock.mode == "real",
+               f"perfil '{perfil}': el puente con {bandera} y el reloj real", f"{cmds.get('puente')} · reloj {cfg.clock.mode}")
     if hub_ocupado():
         revisa(False, "no hay otro robot corriendo en esta máquina",
                "ya corre un agmen hub en 127.0.0.1:7390 (¿otro agmen run?). Ciérralo y vuelve a correr la prueba: "

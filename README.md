@@ -46,8 +46,8 @@ pc/marcha.py                prueba 05, un paso en el aire con la pata FL (comand
 pc/pata.py                  la pata: convención de ángulos, cinemática y límites
 pc/escala.py                µs <-> grados reales y mV -> grados reales (lo usan los scripts nuevos)
 pc/arca9_serial.py          comandos de la ESP32 principal (P, R, V, D, ?) para los scripts nuevos
-pc/agmen/                   06, puente con Agmen 0.13: arca9.agmen, puente.py (comando S), poses.py
-                            (con los botones Poses del panel) y robot.toml para agmen run
+pc/agmen/                   06, puente con Agmen 0.14: arca9.agmen, puente.py (comando S), poses.py
+                            (con los botones Poses del panel) y robot.toml para agmen run (perfiles real y sim)
 pc/flexion.py               prueba 08, flexión y extensión completas de una rodilla, cada vez más rápido (comando G)
 pc/ver_servos.py            07, los 12 ángulos en vivo con los servos sueltos (medir patas, revisar cables)
 pruebas/arnes_firmware/     corre los dos firmwares en la compu para probarlos sin las placas
@@ -84,12 +84,12 @@ Todo el perro con un solo comando, y el panel en el navegador para verlo y manej
 ([nota 06](docs/bitacora/06_puente_agmen.md)):
 
 ```
-agmen run pc/agmen/robot_simulado.toml      # sin el perro
+agmen run pc/agmen/robot.toml --sim         # sin el perro (perfil sim)
 agmen run pc/agmen/robot.toml               # con el perro (COM6), en el soporte y despacio la primera vez
 ```
 
 En el panel: ▶ en `poses` y los botones de la tarjeta **Poses** (parado, sentado, echado).
-Necesita Agmen 0.13 o más nuevo (`pip install -U agmen`).
+Necesita Agmen 0.14 o más nuevo (`pip install -U agmen`).
 
 ## Bitácora
 

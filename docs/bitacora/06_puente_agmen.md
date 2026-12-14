@@ -22,9 +22,17 @@
 >   que siga (deslizadores, marcha, política de aprendizaje por refuerzo).
 > - `/arca9/articulaciones` y `/arca9/estado` tienen `max_gap_ms`: si dejan de llegar, el panel y
 >   `agmen run` lo avisan.
-> - El perro de verdad tiene las 4 patas medidas, y `robot_simulado.toml` usa esas mismas 4.
+> - El perro de verdad tiene las 4 patas medidas, y la simulación usa esas mismas 4.
 > - Pruebas: 74 revisiones, 0 fallas. Las secciones de abajo sobre `manejo.py` quedan como
 >   historia.
+
+> **Actualización del 14 de diciembre (Agmen 0.14.0, perfiles).** `robot.toml` y
+> `robot_simulado.toml` son ahora un solo `robot.toml` con perfiles: `agmen run pc/agmen/robot.toml`
+> es el perro (perfil `real`) y `agmen run pc/agmen/robot.toml --sim` la simulación. Solo `puente` y
+> `poses` tienen dos versiones. La simulación sigue con el reloj real (`[profile.sim] clock`),
+> porque la ESP32 falsa y el watchdog miden con `time.monotonic()`. Las pruebas revisan los dos
+> perfiles: 84 revisiones, 0 fallas. Lo que se vio de Agmen al hacerlo está en
+> `PENDIENTES_AGMEN.md` (#13 y #14).
 
 ## Por qué
 
@@ -56,7 +64,7 @@ panel (Poses) ──► /arca9/pose ──► poses.py ──► /arca9/comando/
 | ~~`manejo.py`~~ | Se borró el 9 de noviembre: lo reemplazan los botones Poses del panel (Agmen 0.13) |
 | `perro.py` | Las patas medidas (`pc/pata.py`), sus canales y límites, y pies ↔ servos. Lo usan los otros tres |
 | `esp32_falsa.py` | Se hace pasar por el puerto serie de la ESP32 (`--simulado` y las pruebas) |
-| `robot.toml` · `robot_simulado.toml` | Para `agmen run`: con el perro (COM6) y sin el perro |
+| `robot.toml` | Para `agmen run`: con el perro (COM6, perfil `real`) y sin el perro (`--sim`). Hasta el 14 de diciembre eran dos archivos (`robot_simulado.toml`) |
 | `PENDIENTES_AGMEN.md` | Lo que le faltó o le sobró a Agmen |
 
 ## Los mensajes
@@ -156,7 +164,7 @@ deja quieto.
 
 ## Sin el perro (`--simulado`)
 
-`agmen run pc/agmen/robot_simulado.toml` corre todo con:
+`agmen run pc/agmen/robot.toml --sim` corre todo con:
 
 - **La ESP32 falsa.** Se hace pasar por el puerto serie, así que la clase `ESP32` de
   `arca9_serial.py` le escribe y le lee como al USB: el código que se prueba es el mismo que
@@ -168,7 +176,7 @@ deja quieto.
   FL).
 
 Para ensayar un reinicio, agrega `--reinicio-en 20` al `cmd` del puente en
-`robot_simulado.toml`: la ESP32 falsa se reinicia por voltaje bajo a los 20 s.
+`robot.toml` (el `puente` con `profile = "sim"`): la ESP32 falsa se reinicia por voltaje bajo a los 20 s.
 
 ## Resultados (en simulación)
 
@@ -211,7 +219,7 @@ mueve los canales 0, 1 y 2. Los otros 9 se quedan sueltos aunque tengan pata.
 2. Ensaya sin el perro y corre las pruebas:
    ```
    python pruebas/puente_agmen/prueba_puente.py
-   agmen run pc/agmen/robot_simulado.toml
+   agmen run pc/agmen/robot.toml --sim
    ```
    En el panel, clic en `/arca9/articulaciones` y en `/arca9/estado` para graficarlos. Maneja con
    las flechas, apaga `poses` (■) y mira el watchdog, y reinicia el puente (↻). Para ensayar un
