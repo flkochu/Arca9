@@ -33,6 +33,7 @@ su S más lento, el I²C, las líneas, los S que no le llegaron). Ver la nota 07
 
 Uso (en la carpeta de este archivo; normalmente lo lanza `agmen run robot.toml`):
     python puente.py --port COM6                  # con el perro
+    python puente.py --port auto                  # busca la ESP32 (Windows o la Raspberry Pi)
     python puente.py --port COM6 --vel-max 20     # primera prueba: despacio
     python puente.py --simulado                   # sin el perro: una ESP32 falsa (esp32_falsa.py)
     python puente.py --simulado --reinicio-en 20  # ...que se reinicia a los 20 s (ensayar qué hacer)
@@ -468,7 +469,7 @@ def conectar(a, esc, retro, perro):
 def main():
     agmen, msgs = cargar_agmen()
     ap = argparse.ArgumentParser(description="Puente entre la ESP32 principal de Arca9 y Agmen (comando S)")
-    ap.add_argument("--port", help="puerto de la ESP32 principal (ej. COM6 o /dev/ttyUSB0)")
+    ap.add_argument("--port", help="puerto de la ESP32 principal (COM6, /dev/ttyUSB0) o 'auto' para buscarlo")
     ap.add_argument("--simulado", action="store_true", help="sin el perro: una ESP32 falsa y las 4 patas copiadas de la FL")
     ap.add_argument("--vel-max", type=float, default=VEL_MAX,
                     help=f"°/s máximos de cada servo (default {VEL_MAX:g}, tope {VEL_TOPE:g})")
@@ -509,6 +510,8 @@ def main():
         esp = conectar(a, esc, retro, perro)
     except ErrorESP32 as e:
         sys.exit(f"[puente] {e}")
+    if a.port == "auto":
+        log(f"--port auto: la ESP32 está en {esp.port}")
     log(f"ESP32: {esp.info['linea']}")
     problema = revisar_proto(esp.info)
     if problema:

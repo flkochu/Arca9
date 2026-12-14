@@ -20,12 +20,14 @@ Este repositorio empieza de cero el 29 de octubre de 2026, con la prueba de efic
 | Hecho en simulación | 06: puente con Agmen. El panel web ve los 12 ángulos a 50 Hz y maneja al perro; poses parado, sentado y echado (`pc/agmen/`, comando `S`). Desde Agmen 0.13, botones de poses en el panel. Falta la primera prueba con el perro |
 | Hecho | 07: el perro armado y las 4 patas medidas (límites, pata recta, pose de pie y el sentido de cada servo) con `pc/ver_servos.py`. En la primera prueba en el aire las 4 quedan iguales (2 mm de diferencia) |
 | Hecho | 08: la rodilla FL dobla y estira 121° en 0.6 s; se satura en ~270 °/s y tarda ~55 ms en responder (`pc/flexion.py`). Firmware con el `S` rápido (una sola transacción de I²C) y diagnóstico en `?` |
+| En curso | 09: el control pasa de la compu a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Preparado (`--port auto`); falta la primera corrida en la Pi |
 
 ## Hardware
 
 | Parte | Qué es |
 |---|---|
 | Servos | 12 × FEETECH FS5115M-FB (Pololu), con cable verde de retroalimentación |
+| Control | Raspberry Pi 5, por USB a la ESP32 principal (antes, la compu; nota 09) |
 | Control de servos | ESP32 principal + PCA9685 por I²C |
 | Retroalimentación | La ESP32 principal lee la pata FL. Una ESP32 auxiliar lee FR, RL y RR y le manda las lecturas por UART |
 | Divisor de cada cable verde | 100 kΩ en serie, 150 kΩ a GND y 10 nF a GND |
@@ -89,7 +91,15 @@ agmen run pc/agmen/robot.toml               # con el perro (COM6), en el soporte
 ```
 
 En el panel: ▶ en `poses` y los botones de la tarjeta **Poses** (parado, sentado, echado).
-Necesita Agmen 0.14 o más nuevo (`pip install -U agmen`).
+Necesita Agmen 0.14 o más nuevo. Mientras 0.14 no esté en PyPI (`pip install agmen` da 0.13), instálalo desde
+GitHub (en Windows, o desde tu carpeta de Agmen con `pip install ./Agmen`):
+
+```
+pip install "agmen @ git+https://github.com/flkochu/Agmen@5b91a00469791bb031f1828ebdb4966718b0c27b"
+```
+
+En la Raspberry Pi 5, todo el procedimiento (entorno virtual, permisos del USB, `--red` y `tmux`) está
+en la [nota 09](docs/bitacora/09_raspberry_pi5.md).
 
 ## Bitácora
 
@@ -103,6 +113,7 @@ Necesita Agmen 0.14 o más nuevo (`pip install -U agmen`).
 | [06](docs/bitacora/06_puente_agmen.md) | Puente entre Arca9 y Agmen | 5 nov 2026 (simulación) | 50 Hz, `S` en ~11 ms; el panel le gana a `poses.py` sin saltos. Falta probarlo con el perro |
 | [07](docs/bitacora/07_cuatro_patas.md) | Las 4 patas medidas | 9 nov 2026 | Signos de cada servo (la derecha en espejo, la abducción de atrás al revés); la rodilla FL se corrió un diente al armar; las 3 poses caben con 8.6° de margen |
 | [08](docs/bitacora/08_flexion_rapida.md) | Flexión y extensión rápidas de la rodilla | 9 nov 2026 | 121° en 0.6 s; ~270 °/s con la pata (se satura); latencia ~55 ms y ~100 ms de atraso en el movimiento, como sin pata |
+| [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | pendiente | Preparado: `--port auto`, procedimiento y qué medir |
 
 ## Créditos
 

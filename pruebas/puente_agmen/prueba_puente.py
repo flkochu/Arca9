@@ -367,6 +367,23 @@ def parte_logica():
     revisa(d.modo == msgs.Modo.SUELTO and d.proto == 3 and d.reset == msgs.Reset.ENCENDIDO and d.conectado,
            "Arca9Estado se codifica y decodifica", repr(d)[:90])
 
+    # --port auto (la Raspberry Pi o la compu): puertos de mentira, como los da serial.tools.list_ports
+    from types import SimpleNamespace as P
+    from arca9_serial import buscar_puerto, ErrorESP32
+    esp_pi = P(device="/dev/ttyUSB0", description="CP2102 USB to UART", vid=0x10C4, pid=0xEA60)
+    bt = P(device="/dev/ttyAMA10", description="ttyAMA10", vid=None, pid=None)   # el UART de la Pi 5, sin USB
+    otro = P(device="/dev/ttyACM0", description="Arduino Uno", vid=0x2341, pid=0x0043)
+    revisa(buscar_puerto([bt, esp_pi]) == "/dev/ttyUSB0", "--port auto: encuentra la ESP32 y deja fuera los que no son USB")
+    revisa(buscar_puerto([otro, esp_pi]) == "/dev/ttyUSB0", "--port auto: con otro USB, prefiere el chip de la ESP32")
+    revisa(buscar_puerto([otro]) == "/dev/ttyACM0", "--port auto: un solo USB, aunque no conozca su chip")
+    for puertos, que in (([bt], "sin ningún USB"), ([esp_pi, P(device="COM7", description="CH340", vid=0x1A86, pid=0x7523)],
+                                                   "con dos ESP32")):
+        try:
+            buscar_puerto(puertos)
+            revisa(False, f"--port auto: {que} da error")
+        except ErrorESP32 as e:
+            revisa(True, f"--port auto: {que} da error", str(e).splitlines()[0])
+
 
 # ============================================================================ 2. patas y poses
 def parte_poses():
