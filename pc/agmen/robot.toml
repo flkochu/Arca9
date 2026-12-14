@@ -21,8 +21,9 @@ name = "Arca9"
 
 [[node]]
 name = "puente"
-# Cambia COM6 por tu puerto (Linux: /dev/ttyUSB0). Primera prueba: --vel-max 20 y el perro en el soporte.
-cmd = "python puente.py --port COM6 --vel-max 20"
+# --port auto busca la ESP32 por su chip USB (COM6 en la compu, /dev/ttyUSB0 en la Raspberry Pi). Si hay
+# varios puertos, lo dice: pon el tuyo (ej. --port COM6). Primera prueba: --vel-max 20 y el perro en el soporte.
+cmd = "python puente.py --port auto --vel-max 20"
 profile = "real"
 # restart = "never" (el default): si el puente se cae, que lo vuelva a prender una persona (▶).
 
