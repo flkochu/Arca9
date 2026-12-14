@@ -1,8 +1,11 @@
-# robot.toml — Arca9 con Agmen 0.13, CON EL PERRO (la ESP32 principal por USB).
+# robot.toml — Arca9 con Agmen 0.14 (perfiles). Un solo archivo para el perro y la simulación:
 #
-#   agmen run pc/agmen/robot.toml
+#   agmen run pc/agmen/robot.toml           # perfil "real": CON EL PERRO (la ESP32 principal por USB)
+#   agmen run pc/agmen/robot.toml --sim     # perfil "sim": SIN EL PERRO, una ESP32 falsa (esp32_falsa.py)
+#                                           # y las 4 patas de datos/*/pata_*.json (si falta alguna, copia de la FL)
 #
-# Sin el perro: robot_simulado.toml (es este mismo, con --simulado en lugar de --port).
+# Lo único que cambia entre los dos perfiles son los nodos puente y poses (cada uno tiene una versión
+# "real" y una "sim"). Hasta Agmen 0.13 eran dos archivos (robot.toml y robot_simulado.toml).
 # Las rutas son relativas a este archivo; "python" es el mismo Python que corre agmen (necesita
 # pyserial: pip install -r pc/requirements.txt). Docs: docs/bitacora/06_puente_agmen.md y 07.
 #
@@ -20,12 +23,32 @@ name = "Arca9"
 name = "puente"
 # Cambia COM6 por tu puerto (Linux: /dev/ttyUSB0). Primera prueba: --vel-max 20 y el perro en el soporte.
 cmd = "python puente.py --port COM6 --vel-max 20"
+profile = "real"
 # restart = "never" (el default): si el puente se cae, que lo vuelva a prender una persona (▶).
+
+[[node]]
+name = "puente"
+# Para ensayar un reinicio de la ESP32, agrega --reinicio-en 20 (se reinicia por voltaje bajo a los 20 s).
+cmd = "python puente.py --simulado --vel-max 60"
+profile = "sim"
 
 [[node]]
 name = "poses"
 cmd = "python poses.py --pose parado --vel 15"
+profile = "real"
 autostart = false              # no se mueve nada hasta que lo prendas (▶) desde el panel
+
+[[node]]
+name = "poses"
+cmd = "python poses.py --simulado --secuencia parado sentado parado echado --espera 3 --vel 30"
+profile = "sim"
+
+# En simulación el reloj sigue siendo el real: la ESP32 falsa, el watchdog del puente y la
+# interpolación de poses.py miden con time.monotonic(), así que pausar o acelerar el reloj de Agmen
+# no los pausaría ni los aceleraría (PENDIENTES_AGMEN.md #8 y #13). --sim pone el reloj de
+# simulación por su cuenta; esta tabla lo regresa al real.
+[profile.sim]
+clock = { mode = "real" }
 
 # ¿Quién manda? Una entrada de más prioridad le gana a poses.py (Agmen, capítulo 6). Hoy nadie
 # publica en /arca9/comando/panel: queda lista para los deslizadores del panel, la marcha o la

@@ -9,6 +9,11 @@ dice cómo verlo.
 `[[web.command]]` y `poses.py` escucha `/mux/mando`. El 6 lo propone el RFC 0011 (perfiles), que
 está por decidirse. El 11 es nuevo.
 
+**Al 14 de diciembre (Agmen 0.14.0):** el 6 se resolvió con los perfiles (RFC 0011) y Arca9 ya los
+usa: un solo `robot.toml`, con `--sim` para la simulación. El 8 queda en parte (los perfiles lo
+rodean, pero un nodo sigue sin poder pedir el reloj real). Se revisaron en 0.14.0 y **siguen** el 3,
+5, 9, 10, 11 y 12. El 13 y el 14 son nuevos, de pasar a perfiles.
+
 | # | Qué | Tipo | Cómo se rodeó aquí |
 |---|---|---|---|
 | 1 | El panel solo manda `MotorCommand` | **Resuelto en 0.13.0** | Botones "Poses" (`[[web.command]]` → `Arca9Pose`); `manejo.py` ya no existe |
@@ -16,13 +21,15 @@ está por decidirse. El 11 es nuevo.
 | 3 | Los enums se ven como números | Falta | Ninguno: `modo: 3` hay que leerlo en `arca9.agmen` |
 | 4 | Un `f32` NaN rompe el JSON de Foxglove | **Resuelto en 0.12.1** | — (sale `null`) |
 | 5 | Un arreglo de 12 sale en una sola gráfica, y el estado mezcla escalas | Falta | Ninguno: `modo` y `errores` se leen en el inspector |
-| 6 | `robot.toml` no tiene variables | Falta | Dos archivos: `robot.toml` y `robot_simulado.toml` |
+| 6 | `robot.toml` no tiene variables | **Resuelto en 0.14.0** (perfiles) | Un solo `robot.toml`: `profile = "real"` / `"sim"` y `agmen run robot.toml --sim` |
 | 7 | Dos `agmen run` en la misma máquina | **Avisa desde 0.12.1** (arranca igual) | La prueba sigue revisando que no haya otro hub antes de empezar |
-| 8 | Un nodo de hardware no puede pedir reloj real | Falta | `robot.toml` no usa `[clock]` |
+| 8 | Un nodo de hardware no puede pedir reloj real | En parte (0.14.0) | `[profile.sim] clock = { mode = "real" }` (ver #13) |
 | 9 | El ejemplo `arca9.agmen` de Agmen ya no es el de Arca9 | Sobra | — |
 | 10 | Sin hub, cada publicador repite el mismo aviso | Detalle | — |
 | 11 | Un comentario de varias líneas antes de un `const` rompe el código generado | Error | Una línea en blanco entre el comentario y el `const` |
 | 12 | La tarjeta Manejar sale aunque el robot no la use | Detalle | Ninguno: se ignora |
+| 13 | `--sim` siempre pone el reloj de simulación, aunque la simulación no lo siga | Detalle | `[profile.sim] clock = { mode = "real" }` |
+| 14 | "no corren: puente, poses" con `--sim`, aunque sí corren | Error (del letrero) | Ninguno: se ignora |
 
 ## 1. El panel solo sabe manejar un robot de ruedas
 
@@ -184,3 +191,39 @@ panel muestra la tarjeta **Manejar**, vacía, con el texto "Para manejar el robo
 tu robot.toml: `[web.teleop]` target = "/cmd/teleop"". Confunde: parece que falta algo. **Lo que
 serviría:** no mostrarla si el `robot.toml` no tiene `[web.teleop]` (o al menos si ya tiene algún
 `[[web.command]]`), o dejarla cerrada.
+
+## 13. `--sim` siempre pone el reloj de simulación
+
+*Visto con Agmen 0.14.0, al juntar `robot.toml` y `robot_simulado.toml` (14 de diciembre).*
+
+Con `--sim` (o `--profile sim`), `agmen run` usa el reloj de simulación aunque el `robot.toml` no
+tenga `[clock]` (`run.py`: "el perfil sim usa el reloj de simulación sin que lo escribas"). Para un
+mundo de MuJoCo está bien. Pero la simulación de Arca9 es una ESP32 falsa que vive en tiempo real:
+ella, el watchdog del puente y la interpolación de `poses.py` miden con `time.monotonic()`. Si se
+pausa o se acelera el reloj desde el panel, el `node.every(0.02)` del puente se pausa, pero la ESP32
+falsa no; el panel diría "pausado" y no lo estaría de verdad.
+
+- **Aquí:** `[profile.sim] clock = { mode = "real" }`, con un comentario de por qué. La terminal lo
+  dice bien: `perfil sim · reloj real`.
+- **Lo que serviría:** lo mismo que pide el #8 (que un nodo diga qué reloj necesita, y que
+  `agmen run` avise si no le toca ese), o al menos que el capítulo 17 del tutorial diga que una
+  simulación sin física (un dispositivo falso) suele querer el reloj real, y cómo pedirlo.
+
+## 14. Con `--sim`, el letrero dice que no corren nodos que sí corren
+
+*Visto con Agmen 0.14.0, el 14 de diciembre.*
+
+Arca9 tiene dos `puente` y dos `poses` (uno `profile = "real"` y otro `"sim"`, como permite 0.14).
+Con `--sim`, la terminal dice:
+
+```
+agmen  │ perfil sim · reloj real · no corren: puente, poses (perfil real)
+...
+puente │ ▶ iniciado (pid 1186)
+poses  │ ▶ iniciado (pid 1188)
+```
+
+`puente` y `poses` sí corren (los del perfil `sim`); los que no corren son sus gemelos del perfil
+`real`. El letrero junta por nombre, así que parece que el robot arrancó sin puente. **Lo que
+serviría:** no listar en "no corren" un nombre que sí corre con otro perfil, o decirlo distinto
+(`puente y poses: la versión sim`). Para verlo: `agmen run pc/agmen/robot.toml --sim --no-browser`.
