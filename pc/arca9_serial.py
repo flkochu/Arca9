@@ -19,6 +19,7 @@ los scripts nuevos usan este archivo.
 """
 import math
 import re
+import sys
 import time
 
 
@@ -49,14 +50,45 @@ def huecos(M):
     return sum(max(0, int(round(dt / paso)) - 1) for dt in dts if dt > 1.5 * paso)
 
 
+# Chips USB-serie de las placas ESP32 DevKit (VID, PID): CP2102, CH340 y CH9102.
+CHIPS_ESP32 = {(0x10C4, 0xEA60): "CP210x", (0x1A86, 0x7523): "CH340", (0x1A86, 0x55D4): "CH9102"}
+
+
+def buscar_puerto(puertos=None):
+    """El puerto de la ESP32 principal, para --port auto (COM6 en Windows, /dev/ttyUSB0 en la Raspberry Pi).
+    Toma los puertos USB; si hay varios, se queda con los que tienen el chip de una ESP32 DevKit. Si no
+    queda exactamente uno, da un error con la lista para que se elija a mano."""
+    if puertos is None:
+        from serial.tools import list_ports
+        puertos = list_ports.comports()
+    usb = [p for p in puertos if getattr(p, "vid", None) is not None]
+    esp = [p for p in usb if (p.vid, p.pid) in CHIPS_ESP32]
+    candidatos = esp if esp else usb
+    if len(candidatos) == 1:
+        return candidatos[0].device
+    lista = "\n".join(f"    {p.device}  ({p.description})" for p in usb) or "    (ninguno)"
+    if not candidatos:
+        raise ErrorESP32("--port auto: no encontré ningún puerto USB. ¿Está conectada la ESP32 principal "
+                         "por USB? ¿El cable es de datos (no solo de carga)?")
+    raise ErrorESP32(f"--port auto: hay {len(candidatos)} puertos que podrían ser la ESP32; elige uno con "
+                     f"--port:\n{lista}")
+
+
 class ESP32:
     def __init__(self, port, baud=115200):
         import serial
+        if port == "auto":
+            port = buscar_puerto()
+        self.port = port
         try:
             self.s = serial.Serial(port, baud, timeout=0.02)
         except serial.SerialException as e:
+            extra = ""
+            if "ermission" in str(e) and sys.platform.startswith("linux"):
+                extra = ("\n  En Linux (Raspberry Pi), tu usuario necesita el grupo dialout: "
+                         "sudo usermod -aG dialout $USER, y luego cierra sesión y vuelve a entrar.")
             raise ErrorESP32(f"no se pudo abrir {port}: {e}\n  ¿Está abierto el Monitor Serie de "
-                             "Arduino u otro programa con ese puerto? Ciérralo.")
+                             f"Arduino u otro programa con ese puerto? Ciérralo.{extra}")
         time.sleep(2.0)                    # la ESP32 se reinicia al abrir el puerto
         self.s.reset_input_buffer()
         self.buf = b""

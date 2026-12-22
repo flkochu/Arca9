@@ -26,7 +26,7 @@
 
 | Pin | Va a |
 |---|---|
-| USB | Compu |
+| USB | Raspberry Pi 5 (o la compu) |
 | GPIO 21 (SDA) | SDA del PCA9685 y de la IMU |
 | GPIO 22 (SCL) | SCL del PCA9685 y de la IMU |
 | 3V3 | VCC del PCA9685 y de la IMU |

@@ -13,3 +13,4 @@ cada una están en `datos/`.
 | [06](06_puente_agmen.md) | Puente entre Arca9 y Agmen (en simulación) | 5 nov 2026 (Agmen 0.13: 9 nov) |
 | [07](07_cuatro_patas.md) | Las 4 patas medidas, con el sentido de cada servo | 9 nov 2026 |
 | [08](08_flexion_rapida.md) | Flexión y extensión completas de la rodilla, cada vez más rápido | 9 nov 2026 |
+| [09](09_raspberry_pi5.md) | Arca9 controlado desde la Raspberry Pi 5 | preparada el 14 dic 2026 |

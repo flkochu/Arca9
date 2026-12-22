@@ -12,7 +12,7 @@ está por decidirse. El 11 es nuevo.
 **Al 14 de diciembre (Agmen 0.14.0):** el 6 se resolvió con los perfiles (RFC 0011) y Arca9 ya los
 usa: un solo `robot.toml`, con `--sim` para la simulación. El 8 queda en parte (los perfiles lo
 rodean, pero un nodo sigue sin poder pedir el reloj real). Se revisaron en 0.14.0 y **siguen** el 3,
-5, 9, 10, 11 y 12. El 13 y el 14 son nuevos, de pasar a perfiles.
+5, 9, 10, 11 y 12. El 13 y el 14 son nuevos, de pasar a perfiles; el 15 y el 16, de preparar la Raspberry Pi 5.
 
 | # | Qué | Tipo | Cómo se rodeó aquí |
 |---|---|---|---|
@@ -30,6 +30,8 @@ rodean, pero un nodo sigue sin poder pedir el reloj real). Se revisaron en 0.14.
 | 12 | La tarjeta Manejar sale aunque el robot no la use | Detalle | Ninguno: se ignora |
 | 13 | `--sim` siempre pone el reloj de simulación, aunque la simulación no lo siga | Detalle | `[profile.sim] clock = { mode = "real" }` |
 | 14 | "no corren: puente, poses" con `--sim`, aunque sí corren | Error (del letrero) | Ninguno: se ignora |
+| 15 | Agmen 0.14.0 no está en PyPI ni tiene etiqueta en GitHub | Falta | Se instala de GitHub, de un commit fijo (README) |
+| 16 | Con `agmen agent`, perder a la laptop 10 s detiene los nodos: el puente suelta los servos | Diseño | Todo corre en la Pi; la laptop solo abre el panel (nota 09) |
 
 ## 1. El panel solo sabe manejar un robot de ruedas
 
@@ -227,3 +229,35 @@ poses  │ ▶ iniciado (pid 1188)
 `real`. El letrero junta por nombre, así que parece que el robot arrancó sin puente. **Lo que
 serviría:** no listar en "no corren" un nombre que sí corre con otro perfil, o decirlo distinto
 (`puente y poses: la versión sim`). Para verlo: `agmen run pc/agmen/robot.toml --sim --no-browser`.
+
+## 15. Agmen 0.14.0 no está en PyPI
+
+*Visto el 14 de diciembre, al preparar la Raspberry Pi 5 (nota 09).*
+
+El CHANGELOG de Agmen tiene `[0.14.0] — 2026-11-16` y `VERSION` dice 0.14.0, pero en PyPI la última
+es 0.13.0 y en GitHub no hay etiqueta `v0.14.0` (la última es `v0.13.0`). El README de Agmen dice
+`pip install agmen`, y en la Raspberry Pi eso instala 0.13.0. Arca9 necesita 0.14 (perfiles), así que
+con `pip install -U agmen` el puente sale con "Arca9 necesita Agmen 0.14 o más nuevo (tienes
+0.13.0)".
+
+- **Aquí:** el README y la nota 09 instalan Agmen de GitHub con un commit fijo (`5b91a00`, el que pasó
+  las pruebas). En la Pi eso compila el núcleo de C++ (hace falta `cmake` y `g++`).
+- **Lo que serviría:** publicar 0.14.0 (la wheel de ARM64 ya se arma en `release.yml`), o que el
+  README diga cómo instalar la versión de `main` mientras no se publica.
+
+## 16. Con `agmen agent`, un corte de WiFi de 10 s suelta los servos
+
+*Visto en el capítulo 18 del tutorial de Agmen, al decidir cómo repartir Arca9 entre la Pi y la
+laptop (14 de diciembre). No se probó con el perro.*
+
+Si la Pi corre `agmen agent` y la laptop `agmen run`, cuando la Pi no oye a la laptop en 10 s detiene
+sus nodos (§9.2: "no volvió en 10 s: detuve los nodos"). Para el robot del tutorial está bien. Para
+Arca9, detener el puente es mandar `D`: los servos se sueltan y un perro de pie se cae, solo porque
+el WiFi de la laptop falló. Lo que el perro necesita es lo contrario: que el puente y `poses.py`
+sigan, y que lo que dependa de la laptop (el panel) deje de mandar.
+
+- **Aquí:** no se usa `agmen agent`. Todo corre en la Pi con `agmen run --red`, y la laptop solo abre
+  el panel (nota 09).
+- **Lo que serviría:** que un nodo pueda decir qué hacer al perder la sesión (por ejemplo,
+  `on_disconnect = "keep"` en el `[[node]]`), o que la gracia se pueda cambiar por nodo. Y que el
+  capítulo 18 lo avise para robots que se caen si se apagan.
