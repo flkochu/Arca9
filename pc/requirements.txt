@@ -2,3 +2,4 @@ numpy
 matplotlib
 pyserial
 agmen>=0.14   # todavía no está en PyPI: ver README, "Con Agmen"
+mujoco        # solo para sim/

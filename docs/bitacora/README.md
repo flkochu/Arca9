@@ -14,3 +14,4 @@ cada una están en `datos/`.
 | [07](07_cuatro_patas.md) | Las 4 patas medidas, con el sentido de cada servo | 9 nov 2026 |
 | [08](08_flexion_rapida.md) | Flexión y extensión completas de la rodilla, cada vez más rápido | 9 nov 2026 |
 | [09](09_raspberry_pi5.md) | Arca9 controlado desde la Raspberry Pi 5 | 23–24 dic 2026 (con el perro en el soporte) |
+| [10](10_simulador.md) | Modelo digital para simuladores | 24 dic 2026 |
