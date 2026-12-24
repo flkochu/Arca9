@@ -21,6 +21,7 @@ Este repositorio empieza de cero el 29 de octubre de 2026, con la prueba de efic
 | Hecho | 07: el perro armado y las 4 patas medidas (límites, pata recta, pose de pie y el sentido de cada servo) con `pc/ver_servos.py`. En la primera prueba en el aire las 4 quedan iguales (2 mm de diferencia) |
 | Hecho | 08: la rodilla FL dobla y estira 121° en 0.6 s; se satura en ~270 °/s y tarda ~55 ms en responder (`pc/flexion.py`). Firmware con el `S` rápido (una sola transacción de I²C) y diagnóstico en `?` |
 | Hecho | 09: el control pasa a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Primera prueba con servos (24 dic, en el soporte): parado, sentado y echado a menos de 2°, ~50 Hz, sin `S` perdidos |
+| Hecho | 10: modelo digital del diseño nuevo para MuJoCo y URDF (`sim/`). La rodilla simulada repite la prueba 08; faltan medir el peso, el ancho entre caderas y los servos de 40 kg·cm |
 
 ## Hardware
 
@@ -57,6 +58,7 @@ pruebas/puente_agmen/       pruebas del puente sin el perro: ESP32 falsa, agmen 
 impresiones/                piezas para imprimir, cada una con su generador y sus STL
 datos/                      corridas reales, una carpeta por prueba
 docs/hardware.md            conexiones, circuito y protocolo
+sim/                        modelo digital (MuJoCo y URDF) y simulador; instrucciones en sim/README.md
 docs/bitacora/              una nota por prueba: objetivo, método, cálculos y resultados
 ```
 
@@ -114,6 +116,7 @@ en la [nota 09](docs/bitacora/09_raspberry_pi5.md).
 | [07](docs/bitacora/07_cuatro_patas.md) | Las 4 patas medidas | 9 nov 2026 | Signos de cada servo (la derecha en espejo, la abducción de atrás al revés); la rodilla FL se corrió un diente al armar; las 3 poses caben con 8.6° de margen |
 | [08](docs/bitacora/08_flexion_rapida.md) | Flexión y extensión rápidas de la rodilla | 9 nov 2026 | 121° en 0.6 s; ~270 °/s con la pata (se satura); latencia ~55 ms y ~100 ms de atraso en el movimiento, como sin pata |
 | [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | 23–24 dic 2026 | La Pi 5 (Ubuntu 24.04) maneja al perro en el soporte: parado, sentado y echado a menos de 2°, 49–50 Hz, `S` de 10–16 ms, 0 `S` perdidos; un corte de la auxiliar y 3 respuestas tardías del USB |
+| [10](docs/bitacora/10_simulador.md) | Modelo digital para simuladores | 24 dic 2026 | La rodilla simulada repite la prueba 08 (0.8–2.1° RMS); con los servos de hoy se para, se sienta y se echa pero no trota; con los de 40 kg·cm (de ficha) sí |
 
 ## Créditos
 

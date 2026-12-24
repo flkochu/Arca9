@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por sim/generar.py. No lo edites: cambia generar.py y vuelve a correrlo. -->
+<robot name="arca9">
+  <link name="cuerpo">
+    <inertial>
+      <origin xyz="0.006172 2.2e-05 0.009698"/>
+      <mass value="1.30544"/>
+      <inertia ixx="0.00276411" ixy="7.85245e-07" ixz="0.000382445" iyy="0.00911938" iyz="-6.38288e-07" izz="0.00872064"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/cuerpo_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_1.stl"/></geometry><material name="c2f7d4f"><color rgba="0.184314 0.490196 0.309804 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_2.stl"/></geometry><material name="cc98a2b"><color rgba="0.788235 0.541176 0.168627 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_3.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_4.stl"/></geometry><material name="c171c21"><color rgba="0.0901961 0.109804 0.129412 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_5.stl"/></geometry><material name="c35d0e6"><color rgba="0.207843 0.815686 0.901961 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_6.stl"/></geometry><material name="cff6a13"><color rgba="1 0.415686 0.0745098 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_7.stl"/></geometry><material name="c22262a"><color rgba="0.133333 0.14902 0.164706 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_8.stl"/></geometry><material name="c5a3d8a"><color rgba="0.352941 0.239216 0.541176 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/cuerpo_9.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0 0.004"/><geometry><box size="0.148 0.124 0.088"/></geometry></collision>
+    <collision><origin xyz="0 0 0.054"/><geometry><box size="0.228 0.048 0.024"/></geometry></collision>
+    <collision><origin xyz="0.15 0 0.012"/><geometry><box size="0.06 0.112 0.072"/></geometry></collision>
+    <collision><origin xyz="-0.014 0 0.078"/><geometry><cylinder radius="0.028" length="0.032"/></geometry></collision>
+  </link>
+  <link name="fl_hombro">
+    <inertial>
+      <origin xyz="-1e-06 0.018421 -0.009461"/>
+      <mass value="0.1"/>
+      <inertia ixx="4.56782e-05" ixy="-4.03828e-09" ixz="5.05416e-10" iyy="2.68765e-05" iyz="-6.18777e-07" izz="2.91617e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fl_hombro_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fl_hombro_1.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0.014 -0.01"/><geometry><box size="0.028 0.054 0.056"/></geometry></collision>
+  </link>
+  <link name="fl_muslo">
+    <inertial>
+      <origin xyz="2e-05 -6.2e-05 -0.072878"/>
+      <mass value="0.147"/>
+      <inertia ixx="0.000248223" ixy="-4.57127e-08" ixz="-1.85237e-07" iyy="0.000243967" iyz="-4.13489e-06" izz="2.76021e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fl_muslo_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fl_muslo_1.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fl_muslo_2.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.035"/><geometry><box size="0.03 0.018 0.09"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.098"/><geometry><box size="0.032 0.04 0.06"/></geometry></collision>
+  </link>
+  <link name="fl_espinilla">
+    <inertial>
+      <origin xyz="-0.000282 0.000209 -0.051002"/>
+      <mass value="0.043"/>
+      <inertia ixx="5.96474e-05" ixy="-1.53684e-09" ixz="5.25847e-08" iyy="5.13282e-05" iyz="-4.36312e-07" izz="1.17018e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fl_espinilla_0.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fl_espinilla_1.stl"/></geometry><material name="c2b2e31"><color rgba="0.168627 0.180392 0.192157 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.037"/><geometry><box size="0.02 0.052 0.018"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.0775"/><geometry><cylinder radius="0.008" length="0.055"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.119"/><geometry><sphere radius="0.011"/></geometry></collision>
+  </link>
+  <link name="fr_hombro">
+    <inertial>
+      <origin xyz="-1e-06 -0.018421 -0.009461"/>
+      <mass value="0.1"/>
+      <inertia ixx="4.56782e-05" ixy="4.03828e-09" ixz="5.05416e-10" iyy="2.68765e-05" iyz="6.18777e-07" izz="2.91617e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fr_hombro_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fr_hombro_1.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 -0.014 -0.01"/><geometry><box size="0.028 0.054 0.056"/></geometry></collision>
+  </link>
+  <link name="fr_muslo">
+    <inertial>
+      <origin xyz="2e-05 6.2e-05 -0.072878"/>
+      <mass value="0.147"/>
+      <inertia ixx="0.000248223" ixy="4.55301e-08" ixz="-1.84137e-07" iyy="0.000243967" iyz="4.13454e-06" izz="2.7602e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fr_muslo_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fr_muslo_1.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fr_muslo_2.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.035"/><geometry><box size="0.03 0.018 0.09"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.098"/><geometry><box size="0.032 0.04 0.06"/></geometry></collision>
+  </link>
+  <link name="fr_espinilla">
+    <inertial>
+      <origin xyz="-0.000282 -0.000209 -0.051002"/>
+      <mass value="0.043"/>
+      <inertia ixx="5.96474e-05" ixy="1.53674e-09" ixz="5.25869e-08" iyy="5.13282e-05" iyz="4.36312e-07" izz="1.17018e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/fr_espinilla_0.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/fr_espinilla_1.stl"/></geometry><material name="c2b2e31"><color rgba="0.168627 0.180392 0.192157 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.037"/><geometry><box size="0.02 0.052 0.018"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.0775"/><geometry><cylinder radius="0.008" length="0.055"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.119"/><geometry><sphere radius="0.011"/></geometry></collision>
+  </link>
+  <link name="rl_hombro">
+    <inertial>
+      <origin xyz="-1e-06 0.018421 -0.009461"/>
+      <mass value="0.1"/>
+      <inertia ixx="4.56782e-05" ixy="-4.03828e-09" ixz="5.05416e-10" iyy="2.68765e-05" iyz="-6.18777e-07" izz="2.91617e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rl_hombro_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rl_hombro_1.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0.014 -0.01"/><geometry><box size="0.028 0.054 0.056"/></geometry></collision>
+  </link>
+  <link name="rl_muslo">
+    <inertial>
+      <origin xyz="2e-05 -6.2e-05 -0.072878"/>
+      <mass value="0.147"/>
+      <inertia ixx="0.000248223" ixy="-4.57127e-08" ixz="-1.85237e-07" iyy="0.000243967" iyz="-4.13489e-06" izz="2.76021e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rl_muslo_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rl_muslo_1.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rl_muslo_2.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.035"/><geometry><box size="0.03 0.018 0.09"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.098"/><geometry><box size="0.032 0.04 0.06"/></geometry></collision>
+  </link>
+  <link name="rl_espinilla">
+    <inertial>
+      <origin xyz="-0.000282 0.000209 -0.051002"/>
+      <mass value="0.043"/>
+      <inertia ixx="5.96474e-05" ixy="-1.53684e-09" ixz="5.25847e-08" iyy="5.13282e-05" iyz="-4.36312e-07" izz="1.17018e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rl_espinilla_0.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rl_espinilla_1.stl"/></geometry><material name="c2b2e31"><color rgba="0.168627 0.180392 0.192157 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.037"/><geometry><box size="0.02 0.052 0.018"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.0775"/><geometry><cylinder radius="0.008" length="0.055"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.119"/><geometry><sphere radius="0.011"/></geometry></collision>
+  </link>
+  <link name="rr_hombro">
+    <inertial>
+      <origin xyz="-1e-06 -0.018421 -0.009461"/>
+      <mass value="0.1"/>
+      <inertia ixx="4.56782e-05" ixy="4.03828e-09" ixz="5.05416e-10" iyy="2.68765e-05" iyz="6.18777e-07" izz="2.91617e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rr_hombro_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rr_hombro_1.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 -0.014 -0.01"/><geometry><box size="0.028 0.054 0.056"/></geometry></collision>
+  </link>
+  <link name="rr_muslo">
+    <inertial>
+      <origin xyz="2e-05 6.2e-05 -0.072878"/>
+      <mass value="0.147"/>
+      <inertia ixx="0.000248223" ixy="4.55301e-08" ixz="-1.84137e-07" iyy="0.000243967" iyz="4.13454e-06" izz="2.7602e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rr_muslo_0.stl"/></geometry><material name="c3b4148"><color rgba="0.231373 0.254902 0.282353 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rr_muslo_1.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rr_muslo_2.stl"/></geometry><material name="c747d86"><color rgba="0.454902 0.490196 0.52549 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.035"/><geometry><box size="0.03 0.018 0.09"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.098"/><geometry><box size="0.032 0.04 0.06"/></geometry></collision>
+  </link>
+  <link name="rr_espinilla">
+    <inertial>
+      <origin xyz="-0.000282 -0.000209 -0.051002"/>
+      <mass value="0.043"/>
+      <inertia ixx="5.96474e-05" ixy="1.53674e-09" ixz="5.25869e-08" iyy="5.13282e-05" iyz="4.36312e-07" izz="1.17018e-05"/>
+    </inertial>
+    <visual><geometry><mesh filename="../piezas/rr_espinilla_0.stl"/></geometry><material name="ce4e6e3"><color rgba="0.894118 0.901961 0.890196 1"/></material></visual>
+    <visual><geometry><mesh filename="../piezas/rr_espinilla_1.stl"/></geometry><material name="c2b2e31"><color rgba="0.168627 0.180392 0.192157 1"/></material></visual>
+    <collision><origin xyz="0 0 -0.037"/><geometry><box size="0.02 0.052 0.018"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.0775"/><geometry><cylinder radius="0.008" length="0.055"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.119"/><geometry><sphere radius="0.011"/></geometry></collision>
+  </link>
+  <joint name="fl_abd" type="revolute">
+    <parent link="cuerpo"/><child link="fl_hombro"/>
+    <origin xyz="0.093 0.039 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.261799" upper="0.771436" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="fl_cad" type="revolute">
+    <parent link="fl_hombro"/><child link="fl_muslo"/>
+    <origin xyz="0 0.055 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-1.309" upper="1.309" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="fl_rod" type="revolute">
+    <parent link="fl_muslo"/><child link="fl_espinilla"/>
+    <origin xyz="0 0 -0.11"/><axis xyz="0 -1 0"/>
+    <limit lower="0.0349066" upper="2.1293" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="fr_abd" type="revolute">
+    <parent link="cuerpo"/><child link="fr_hombro"/>
+    <origin xyz="0.093 -0.039 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.261799" upper="0.785398" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="fr_cad" type="revolute">
+    <parent link="fr_hombro"/><child link="fr_muslo"/>
+    <origin xyz="0 -0.055 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-1.309" upper="1.309" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="fr_rod" type="revolute">
+    <parent link="fr_muslo"/><child link="fr_espinilla"/>
+    <origin xyz="0 0 -0.11"/><axis xyz="0 -1 0"/>
+    <limit lower="0.0349066" upper="2.1293" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rl_abd" type="revolute">
+    <parent link="cuerpo"/><child link="rl_hombro"/>
+    <origin xyz="-0.093 0.039 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.18675" upper="0.785398" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rl_cad" type="revolute">
+    <parent link="rl_hombro"/><child link="rl_muslo"/>
+    <origin xyz="0 0.055 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-1.22522" upper="1.309" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rl_rod" type="revolute">
+    <parent link="rl_muslo"/><child link="rl_espinilla"/>
+    <origin xyz="0 0 -0.11"/><axis xyz="0 -1 0"/>
+    <limit lower="0.0349066" upper="2.1293" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rr_abd" type="revolute">
+    <parent link="cuerpo"/><child link="rr_hombro"/>
+    <origin xyz="-0.093 -0.039 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.261799" upper="0.785398" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rr_cad" type="revolute">
+    <parent link="rr_hombro"/><child link="rr_muslo"/>
+    <origin xyz="0 -0.055 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-1.309" upper="1.309" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+  <joint name="rr_rod" type="revolute">
+    <parent link="rr_muslo"/><child link="rr_espinilla"/>
+    <origin xyz="0 0 -0.11"/><axis xyz="0 -1 0"/>
+    <limit lower="0.0349066" upper="2.1293" effort="1.52003" velocity="4.63424"/>
+    <dynamics damping="0.328" friction="0"/>
+  </joint>
+</robot>

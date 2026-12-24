@@ -1,0 +1,544 @@
+{
+ "fuente": "Diseño 3D \"Arca9 robótico\" (24 dic 2026)",
+ "ejes": "x = frente, y = izquierda, z = arriba; m, kg",
+ "eslabones": {
+  "cuerpo": {
+   "origen_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "masa_kg": 1.30544,
+   "centro_m": [
+    0.006172,
+    2.2e-05,
+    0.009698
+   ],
+   "inercia_kgm2": [
+    0.00276411,
+    0.00911938,
+    0.00872064,
+    7.85245e-07,
+    0.000382445,
+    -6.38288e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "cuerpo_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "cuerpo_1.stl",
+     "color": "#2f7d4f"
+    },
+    {
+     "archivo": "cuerpo_2.stl",
+     "color": "#c98a2b"
+    },
+    {
+     "archivo": "cuerpo_3.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "cuerpo_4.stl",
+     "color": "#171c21"
+    },
+    {
+     "archivo": "cuerpo_5.stl",
+     "color": "#35d0e6"
+    },
+    {
+     "archivo": "cuerpo_6.stl",
+     "color": "#ff6a13"
+    },
+    {
+     "archivo": "cuerpo_7.stl",
+     "color": "#22262a"
+    },
+    {
+     "archivo": "cuerpo_8.stl",
+     "color": "#5a3d8a"
+    },
+    {
+     "archivo": "cuerpo_9.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "chasis",
+    "placa_del",
+    "placa_tra",
+    "bandeja",
+    "computadora",
+    "bateria",
+    "carcasa",
+    "espina",
+    "panel_izq",
+    "panel_der",
+    "costillar",
+    "cuello",
+    "cabeza",
+    "visor",
+    "cresta",
+    "luz_izq",
+    "luz_der",
+    "asa",
+    "agarre",
+    "luz_tra",
+    "lidar",
+    "camara",
+    "tof_izq",
+    "tof_der",
+    "tof_tra",
+    "servo_abd_fl",
+    "servo_abd_fr",
+    "servo_abd_rl",
+    "servo_abd_rr"
+   ]
+  },
+  "fl_hombro": {
+   "origen_m": [
+    0.093,
+    0.039,
+    0.0
+   ],
+   "masa_kg": 0.1,
+   "centro_m": [
+    -1e-06,
+    0.018421,
+    -0.009461
+   ],
+   "inercia_kgm2": [
+    4.56782e-05,
+    2.68765e-05,
+    2.91617e-05,
+    -4.03828e-09,
+    5.05416e-10,
+    -6.18777e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "fl_hombro_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "fl_hombro_1.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "hombro_fl",
+    "servo_cad_fl"
+   ]
+  },
+  "fl_muslo": {
+   "origen_m": [
+    0.093,
+    0.094,
+    0.0
+   ],
+   "masa_kg": 0.147,
+   "centro_m": [
+    2e-05,
+    -6.2e-05,
+    -0.072878
+   ],
+   "inercia_kgm2": [
+    0.000248223,
+    0.000243967,
+    2.76021e-05,
+    -4.57127e-08,
+    -1.85237e-07,
+    -4.13489e-06
+   ],
+   "mallas": [
+    {
+     "archivo": "fl_muslo_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "fl_muslo_1.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "fl_muslo_2.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "muslo_fl",
+    "armadura_fl",
+    "placa_fl",
+    "servo_rod_fl"
+   ]
+  },
+  "fl_espinilla": {
+   "origen_m": [
+    0.093,
+    0.094,
+    -0.11
+   ],
+   "masa_kg": 0.043,
+   "centro_m": [
+    -0.000282,
+    0.000209,
+    -0.051002
+   ],
+   "inercia_kgm2": [
+    5.96474e-05,
+    5.13282e-05,
+    1.17018e-05,
+    -1.53684e-09,
+    5.25847e-08,
+    -4.36312e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "fl_espinilla_0.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "fl_espinilla_1.stl",
+     "color": "#2b2e31"
+    }
+   ],
+   "piezas": [
+    "espinilla_fl",
+    "pie_fl"
+   ]
+  },
+  "fr_hombro": {
+   "origen_m": [
+    0.093,
+    -0.039,
+    0.0
+   ],
+   "masa_kg": 0.1,
+   "centro_m": [
+    -1e-06,
+    -0.018421,
+    -0.009461
+   ],
+   "inercia_kgm2": [
+    4.56782e-05,
+    2.68765e-05,
+    2.91617e-05,
+    4.03828e-09,
+    5.05416e-10,
+    6.18777e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "fr_hombro_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "fr_hombro_1.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "hombro_fr",
+    "servo_cad_fr"
+   ]
+  },
+  "fr_muslo": {
+   "origen_m": [
+    0.093,
+    -0.094,
+    0.0
+   ],
+   "masa_kg": 0.147,
+   "centro_m": [
+    2e-05,
+    6.2e-05,
+    -0.072878
+   ],
+   "inercia_kgm2": [
+    0.000248223,
+    0.000243967,
+    2.7602e-05,
+    4.55301e-08,
+    -1.84137e-07,
+    4.13454e-06
+   ],
+   "mallas": [
+    {
+     "archivo": "fr_muslo_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "fr_muslo_1.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "fr_muslo_2.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "muslo_fr",
+    "armadura_fr",
+    "placa_fr",
+    "servo_rod_fr"
+   ]
+  },
+  "fr_espinilla": {
+   "origen_m": [
+    0.093,
+    -0.094,
+    -0.11
+   ],
+   "masa_kg": 0.043,
+   "centro_m": [
+    -0.000282,
+    -0.000209,
+    -0.051002
+   ],
+   "inercia_kgm2": [
+    5.96474e-05,
+    5.13282e-05,
+    1.17018e-05,
+    1.53674e-09,
+    5.25869e-08,
+    4.36312e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "fr_espinilla_0.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "fr_espinilla_1.stl",
+     "color": "#2b2e31"
+    }
+   ],
+   "piezas": [
+    "espinilla_fr",
+    "pie_fr"
+   ]
+  },
+  "rl_hombro": {
+   "origen_m": [
+    -0.093,
+    0.039,
+    0.0
+   ],
+   "masa_kg": 0.1,
+   "centro_m": [
+    -1e-06,
+    0.018421,
+    -0.009461
+   ],
+   "inercia_kgm2": [
+    4.56782e-05,
+    2.68765e-05,
+    2.91617e-05,
+    -4.03828e-09,
+    5.05416e-10,
+    -6.18777e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "rl_hombro_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "rl_hombro_1.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "hombro_rl",
+    "servo_cad_rl"
+   ]
+  },
+  "rl_muslo": {
+   "origen_m": [
+    -0.093,
+    0.094,
+    0.0
+   ],
+   "masa_kg": 0.147,
+   "centro_m": [
+    2e-05,
+    -6.2e-05,
+    -0.072878
+   ],
+   "inercia_kgm2": [
+    0.000248223,
+    0.000243967,
+    2.76021e-05,
+    -4.57127e-08,
+    -1.85237e-07,
+    -4.13489e-06
+   ],
+   "mallas": [
+    {
+     "archivo": "rl_muslo_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "rl_muslo_1.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "rl_muslo_2.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "muslo_rl",
+    "armadura_rl",
+    "placa_rl",
+    "servo_rod_rl"
+   ]
+  },
+  "rl_espinilla": {
+   "origen_m": [
+    -0.093,
+    0.094,
+    -0.11
+   ],
+   "masa_kg": 0.043,
+   "centro_m": [
+    -0.000282,
+    0.000209,
+    -0.051002
+   ],
+   "inercia_kgm2": [
+    5.96474e-05,
+    5.13282e-05,
+    1.17018e-05,
+    -1.53684e-09,
+    5.25847e-08,
+    -4.36312e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "rl_espinilla_0.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "rl_espinilla_1.stl",
+     "color": "#2b2e31"
+    }
+   ],
+   "piezas": [
+    "espinilla_rl",
+    "pie_rl"
+   ]
+  },
+  "rr_hombro": {
+   "origen_m": [
+    -0.093,
+    -0.039,
+    0.0
+   ],
+   "masa_kg": 0.1,
+   "centro_m": [
+    -1e-06,
+    -0.018421,
+    -0.009461
+   ],
+   "inercia_kgm2": [
+    4.56782e-05,
+    2.68765e-05,
+    2.91617e-05,
+    4.03828e-09,
+    5.05416e-10,
+    6.18777e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "rr_hombro_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "rr_hombro_1.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "hombro_rr",
+    "servo_cad_rr"
+   ]
+  },
+  "rr_muslo": {
+   "origen_m": [
+    -0.093,
+    -0.094,
+    0.0
+   ],
+   "masa_kg": 0.147,
+   "centro_m": [
+    2e-05,
+    6.2e-05,
+    -0.072878
+   ],
+   "inercia_kgm2": [
+    0.000248223,
+    0.000243967,
+    2.7602e-05,
+    4.55301e-08,
+    -1.84137e-07,
+    4.13454e-06
+   ],
+   "mallas": [
+    {
+     "archivo": "rr_muslo_0.stl",
+     "color": "#3b4148"
+    },
+    {
+     "archivo": "rr_muslo_1.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "rr_muslo_2.stl",
+     "color": "#747d86"
+    }
+   ],
+   "piezas": [
+    "muslo_rr",
+    "armadura_rr",
+    "placa_rr",
+    "servo_rod_rr"
+   ]
+  },
+  "rr_espinilla": {
+   "origen_m": [
+    -0.093,
+    -0.094,
+    -0.11
+   ],
+   "masa_kg": 0.043,
+   "centro_m": [
+    -0.000282,
+    -0.000209,
+    -0.051002
+   ],
+   "inercia_kgm2": [
+    5.96474e-05,
+    5.13282e-05,
+    1.17018e-05,
+    1.53674e-09,
+    5.25869e-08,
+    4.36312e-07
+   ],
+   "mallas": [
+    {
+     "archivo": "rr_espinilla_0.stl",
+     "color": "#e4e6e3"
+    },
+    {
+     "archivo": "rr_espinilla_1.stl",
+     "color": "#2b2e31"
+    }
+   ],
+   "piezas": [
+    "espinilla_rr",
+    "pie_rr"
+   ]
+  }
+ }
+}
