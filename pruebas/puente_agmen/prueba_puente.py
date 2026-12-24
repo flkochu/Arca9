@@ -289,6 +289,30 @@ def parte_logica():
            "sin respuesta 3 veces: SIN_ESP32, conectado = false y no manda pulsos; al volver, sigue",
            next((l for l in logs if "no contesta" in l), ""))
 
+    # Cortes de la auxiliar: se avisa cada uno y cuando vuelve (antes solo el primero; nota 09)
+    falsa, esp, p, reloj, logs = armar(perro)
+    correr(p, reloj, 60, cmd)
+    for _ in range(2):
+        falsa.aux = False
+        correr(p, reloj, 60, cmd)                      # 1.2 s: le toca un '?'
+        falsa.aux = True
+        correr(p, reloj, 60, cmd)
+    cortes = [l for l in logs if "la auxiliar dejó de mandar" in l]
+    vueltas = [l for l in logs if "la auxiliar volvió" in l]
+    revisa(len(cortes) == 2 and "corte 2" in cortes[1] and len(vueltas) == 2,
+           "cada corte de la auxiliar se avisa, y también cuando vuelve", f"{len(cortes)} cortes, {len(vueltas)} vueltas")
+
+    # Al cerrar: D confirmado con OK D, o un aviso si la ESP32 no contesta
+    p.cerrar()
+    revisa(any("contestó OK D" in l for l in logs), "al cerrar, D confirmado (la ESP32 contestó OK D)")
+    falsa, esp, p, reloj, logs = armar(perro)
+    correr(p, reloj, 5, cmd)
+    falsa.callar(5)
+    p.cerrar()
+    revisa(any("D sin confirmar" in l for l in logs) and not any("servos sueltos" in l for l in logs),
+           "al cerrar sin OK D: avisa que los servos pueden seguir con fuerza (no dice 'sueltos')",
+           next((l for l in logs if "D sin confirmar" in l), ""))
+
     # Línea dañada
     falsa, esp, p, reloj, logs = armar(perro)
     correr(p, reloj, 3)
