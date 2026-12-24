@@ -20,7 +20,7 @@ Este repositorio empieza de cero el 29 de octubre de 2026, con la prueba de efic
 | Hecho en simulación | 06: puente con Agmen. El panel web ve los 12 ángulos a 50 Hz y maneja al perro; poses parado, sentado y echado (`pc/agmen/`, comando `S`). Desde Agmen 0.13, botones de poses en el panel. Falta la primera prueba con el perro |
 | Hecho | 07: el perro armado y las 4 patas medidas (límites, pata recta, pose de pie y el sentido de cada servo) con `pc/ver_servos.py`. En la primera prueba en el aire las 4 quedan iguales (2 mm de diferencia) |
 | Hecho | 08: la rodilla FL dobla y estira 121° en 0.6 s; se satura en ~270 °/s y tarda ~55 ms en responder (`pc/flexion.py`). Firmware con el `S` rápido (una sola transacción de I²C) y diagnóstico en `?` |
-| En curso | 09: el control pasa de la compu a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Preparado (`--port auto`); falta la primera corrida en la Pi |
+| En curso | 09: el control pasa de la compu a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Pruebas sin el perro en la Pi: 0 fallas (23 dic); falta la ESP32 real |
 
 ## Hardware
 
@@ -113,7 +113,7 @@ en la [nota 09](docs/bitacora/09_raspberry_pi5.md).
 | [06](docs/bitacora/06_puente_agmen.md) | Puente entre Arca9 y Agmen | 5 nov 2026 (simulación) | 50 Hz, `S` en ~11 ms; el panel le gana a `poses.py` sin saltos. Falta probarlo con el perro |
 | [07](docs/bitacora/07_cuatro_patas.md) | Las 4 patas medidas | 9 nov 2026 | Signos de cada servo (la derecha en espejo, la abducción de atrás al revés); la rodilla FL se corrió un diente al armar; las 3 poses caben con 8.6° de margen |
 | [08](docs/bitacora/08_flexion_rapida.md) | Flexión y extensión rápidas de la rodilla | 9 nov 2026 | 121° en 0.6 s; ~270 °/s con la pata (se satura); latencia ~55 ms y ~100 ms de atraso en el movimiento, como sin pata |
-| [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | pendiente | Preparado: `--port auto`, procedimiento y qué medir |
+| [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | 23 dic 2026 (sin el perro) | La Pi 5 (Ubuntu 24.04) corre las pruebas del puente con 0 fallas: 50 Hz, simulado y con el firmware de verdad; falta la ESP32 real |
 
 ## Créditos
 

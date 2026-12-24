@@ -2,13 +2,14 @@
 
 | | |
 |---|---|
-| Fecha | 14 de diciembre de 2026: preparación. La primera corrida en la Pi está pendiente (procedimiento abajo) |
+| Fecha | 14 de diciembre de 2026: preparación. 23 de diciembre: instalación y pruebas sin el perro en la Pi. Con la ESP32 real, pendiente |
 | Perro | El mismo de la nota 07. Cambia solo quién está del otro lado del USB de la ESP32 principal: la Pi 5 en lugar de la compu |
 | Firmware | `esp32_principal` del 9 de noviembre (`PROTO=3`, `DIAG=1`), sin cambios |
 | Agmen | 0.14.0 (perfiles), instalado desde GitHub: todavía no está en PyPI (`PENDIENTES_AGMEN.md` #15) |
 | Código | `pc/arca9_serial.py` (`--port auto`), `pc/agmen/robot.toml` (el puente con `--port auto`) |
-| Pruebas | `pruebas/puente_agmen/prueba_puente.py`: 89 revisiones, 0 fallas (en Linux x86-64; falta correrlas en la Pi) |
-| Resultado | Pendiente |
+| Pi | Raspberry Pi 5 Model B Rev 1.0, 4 GB, **Ubuntu 24.04.5** (aarch64), Python 3.12.3. Usuario `flkochu`, equipo `flkochu-desktop` |
+| Pruebas | `pruebas/puente_agmen/prueba_puente.py` **en la Pi**: TODO BIEN, 0 fallas (las 4 partes, ~20 s) |
+| Resultado | **Sin el perro, la Pi corre todo igual que la compu**: el robot simulado a 50.0 Hz, llega a "parado" a 0.4° y sin saltos al cambiar de mando; el firmware de verdad en el arnés, a ~50 Hz sin errores ni `S` perdidos. Agmen compila en la Pi en 70 s. Falta la ESP32 real |
 
 ## Por qué
 
@@ -44,7 +45,8 @@ el agente, si la Pi deja de oír a la laptop 10 s, detiene sus nodos. Detener el
 
 ## Procedimiento en la Pi
 
-1. **Sistema.** Raspberry Pi OS de 64 bits (Bookworm o Trixie). Fuente oficial de 27 W (5.1 V, 5 A):
+1. **Sistema.** Raspberry Pi OS de 64 bits o Ubuntu de 64 bits (la Pi de Arca9 tiene Ubuntu 24.04: ahí
+   hubo que instalar el servidor SSH, `sudo apt install -y openssh-server`, y `sudo` pide contraseña). Fuente oficial de 27 W (5.1 V, 5 A):
    con una más chica, la Pi limita los USB a 600 mA. La Pi se alimenta por su USB-C, **nunca** de la
    fuente de 6 V de los servos. La ESP32 principal se alimenta del USB de la Pi, como antes de la
    compu; la tierra común es la misma.
@@ -89,8 +91,28 @@ el agente, si la Pi deja de oír a la laptop 10 s, detiene sus nodos. Detener el
 | CPU de la Pi | `top` (o la tarjeta CPU del panel) | — |
 | El panel por WiFi | botones Poses desde la laptop; y apagar el WiFi de la laptop con el perro de pie | el perro se queda de pie |
 
+## Resultados del 23 de diciembre (sin el perro)
+
+La instalación se hizo desde la compu de Windows por SSH (con llave), siguiendo el paso 2 de arriba.
+Lo único que pidió `sudo` (paquetes de `apt` y el grupo `dialout`) se corrió en la terminal de la Pi.
+
+| Qué | Resultado |
+|---|---|
+| Agmen | 0.14.0 del commit fijo; compila en 70 s y `agmen._core` (el núcleo de C++) carga |
+| `prueba_puente.py`, partes 1 y 2 (lógica, patas y poses) | Todo OK |
+| Parte 3, `agmen run pc/agmen/robot.toml --sim` | `/arca9/articulaciones` a 50.0 Hz; llega a "parado" a 0.4°; sin saltos al tomar y soltar el mando |
+| Parte 4, el firmware de verdad en el arnés | ~50 Hz, sin errores ni `S` perdidos |
+| Prueba completa | **TODO BIEN (0 fallas)**, ~20 s |
+
+En la Pi quedan `~/Arca9` (el repositorio), `~/arca9-venv` (Python con Agmen) y
+`~/arca9-instalacion` (los registros; la salida completa en `prueba_puente.log`).
+
+Para Agmen: es la primera vez que corre en una Raspberry Pi de verdad (su capítulo 18 dice que no se
+había probado), aunque solo en una computadora, sin `agmen agent`. No apareció ninguna falla nueva.
+
 ## Pendientes
 
-- Correr el procedimiento en la Pi y llenar el resultado.
+- Conectar la ESP32 principal a la Pi: primero solo `--port auto` y `ver_servos.py --revisar`, sin
+  fuente de servos; luego `agmen run ... --sim --red` desde la laptop, y al final con el perro en el soporte.
 - Después: arrancar `agmen run` solo al prender la Pi (un servicio de systemd), una vez que la
   primera corrida salga bien.
