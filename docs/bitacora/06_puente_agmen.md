@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Fecha | 5 de noviembre de 2026, en simulación. La primera prueba con el perro está pendiente (procedimiento abajo) |
+| Fecha | 5 de noviembre de 2026, en simulación. **La primera prueba con el perro fue el 24 de diciembre, desde la Raspberry Pi 5: parado, sentado y echado a menos de 2°** ([nota 09](09_raspberry_pi5.md)) |
 | Perro | Sin el perro: una ESP32 falsa (`pc/agmen/esp32_falsa.py`) y el firmware de verdad en el arnés (`pruebas/arnes_firmware`) |
 | Firmware | `firmware/esp32_principal` con el protocolo v3 (comando `S`), sin cambios |
 | Agmen | 0.10.1 (`pip install agmen`) |

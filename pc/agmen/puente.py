@@ -362,8 +362,23 @@ class Puente:
         else:
             self.info.update(info)
             self._juntar_diag(info)
-            if info.get("aux") != "ok":
-                self._avisar_una_vez("aux", "la auxiliar no manda datos (AUX=NO): sin lecturas de FR, RL y RR")
+            self._revisar_aux(info.get("aux") == "ok")
+
+    def _revisar_aux(self, ok):
+        """Avisa cada corte de la auxiliar y cuando vuelve (antes, solo el primero). En la primera prueba
+        desde la Raspberry (24 dic, nota 09) hubo un corte que volvió solo y no se volvió a ver en el log."""
+        antes = getattr(self, "_aux_ok", True)
+        if ok == antes:
+            return
+        t = self.reloj()
+        self._aux_ok = ok
+        if not ok:
+            self.cortes_aux = getattr(self, "cortes_aux", 0) + 1
+            self._t_corte_aux = t
+            self.log(f"⚠ la auxiliar dejó de mandar datos (AUX=NO, corte {self.cortes_aux}): sin lecturas de FR, "
+                     "RL y RR. ¿Un falso contacto en sus cables (UART o alimentación)?")
+        else:
+            self.log(f"la auxiliar volvió tras ~{t - self._t_corte_aux:.0f} s (corte {self.cortes_aux})")
 
     def _juntar_diag(self, info):
         """Lo que trae un '?' del firmware con DIAG=1 (los MAX son desde el '?' anterior)."""
@@ -436,10 +451,15 @@ class Puente:
     def cerrar(self):
         """Manda D (suelta los servos) y cierra el puerto."""
         try:
-            self.esp.soltar()
-            self.log("■ servos sueltos (D)")
+            confirmado = self.esp.soltar()
         except Exception as e:                    # noqa: BLE001 — al cerrar, que no truene
+            confirmado = False
             self.log(f"⚠ no se pudo mandar D: {e}")
+        if confirmado:
+            self.log("■ servos sueltos (D): la ESP32 contestó OK D")
+        else:
+            self.log("⚠ D sin confirmar: la ESP32 no contestó OK D, los servos pueden seguir con fuerza. "
+                     "Corta la fuente de los servos")
         self.esp.cerrar()
 
 

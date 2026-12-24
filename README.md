@@ -17,10 +17,10 @@ Este repositorio empieza de cero el 29 de octubre de 2026, con la prueba de efic
 | Pospuesta | Prueba 03: ruido de la ESP32 auxiliar (`pc/ruido.py` está listo) |
 | Hecho | Prueba 04: rampas. Atraso de ~100 ms a todas las velocidades; sin saturación hasta 240 °/s (`pc/rampas.py`, comando `G`) |
 | Hecho | Prueba 05: marcha en el aire con la pata FL. Con el comando adelantado 100 ms, el error del pie baja de 1–2 cm a 0.5 cm (`pc/marcha.py`, comando `T`) |
-| Hecho en simulación | 06: puente con Agmen. El panel web ve los 12 ángulos a 50 Hz y maneja al perro; poses parado, sentado y echado (`pc/agmen/`, comando `S`). Desde Agmen 0.13, botones de poses en el panel. Falta la primera prueba con el perro |
+| Hecho | 06: puente con Agmen. El panel web ve los 12 ángulos a 50 Hz y maneja al perro; poses parado, sentado y echado (`pc/agmen/`, comando `S`). Desde Agmen 0.13, botones de poses en el panel. Probado con el perro el 24 dic, desde la Raspberry Pi 5 |
 | Hecho | 07: el perro armado y las 4 patas medidas (límites, pata recta, pose de pie y el sentido de cada servo) con `pc/ver_servos.py`. En la primera prueba en el aire las 4 quedan iguales (2 mm de diferencia) |
 | Hecho | 08: la rodilla FL dobla y estira 121° en 0.6 s; se satura en ~270 °/s y tarda ~55 ms en responder (`pc/flexion.py`). Firmware con el `S` rápido (una sola transacción de I²C) y diagnóstico en `?` |
-| En curso | 09: el control pasa de la compu a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Pruebas sin el perro en la Pi: 0 fallas (23 dic); falta la ESP32 real |
+| Hecho | 09: el control pasa a una Raspberry Pi 5: todo `agmen run` en la Pi y el panel en la laptop por WiFi. Primera prueba con servos (24 dic, en el soporte): parado, sentado y echado a menos de 2°, ~50 Hz, sin `S` perdidos |
 
 ## Hardware
 
@@ -110,10 +110,10 @@ en la [nota 09](docs/bitacora/09_raspberry_pi5.md).
 | [03](docs/bitacora/03_ruido_auxiliar.md) | Ruido de la ESP32 auxiliar, antes y después de su tierra | pospuesta | — |
 | [04](docs/bitacora/04_rampas.md) | Rampas: velocidad contra error, los 12 servos | 2 nov 2026 | Atraso de ~100 ms a todas las velocidades; error = velocidad × 0.1 s; sin saturación hasta 240 °/s |
 | [05](docs/bitacora/05_marcha_aire.md) | Marcha en el aire con la pata FL | 3 nov 2026 | Adelanto de 100 ms: error del pie de 1–2 cm a 0.5 cm a todas las velocidades; queda un error fijo de ~0.5 cm |
-| [06](docs/bitacora/06_puente_agmen.md) | Puente entre Arca9 y Agmen | 5 nov 2026 (simulación) | 50 Hz, `S` en ~11 ms; el panel le gana a `poses.py` sin saltos. Falta probarlo con el perro |
+| [06](docs/bitacora/06_puente_agmen.md) | Puente entre Arca9 y Agmen | 5 nov 2026 (simulación); 24 dic (con el perro) | 50 Hz, `S` en ~11 ms; el panel le gana a `poses.py` sin saltos. Con el perro, desde la Pi: las 3 poses a menos de 2° |
 | [07](docs/bitacora/07_cuatro_patas.md) | Las 4 patas medidas | 9 nov 2026 | Signos de cada servo (la derecha en espejo, la abducción de atrás al revés); la rodilla FL se corrió un diente al armar; las 3 poses caben con 8.6° de margen |
 | [08](docs/bitacora/08_flexion_rapida.md) | Flexión y extensión rápidas de la rodilla | 9 nov 2026 | 121° en 0.6 s; ~270 °/s con la pata (se satura); latencia ~55 ms y ~100 ms de atraso en el movimiento, como sin pata |
-| [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | 23 dic 2026 (sin el perro) | La Pi 5 (Ubuntu 24.04) corre las pruebas del puente con 0 fallas: 50 Hz, simulado y con el firmware de verdad; falta la ESP32 real |
+| [09](docs/bitacora/09_raspberry_pi5.md) | Arca9 desde la Raspberry Pi 5 | 23–24 dic 2026 | La Pi 5 (Ubuntu 24.04) maneja al perro en el soporte: parado, sentado y echado a menos de 2°, 49–50 Hz, `S` de 10–16 ms, 0 `S` perdidos; un corte de la auxiliar y 3 respuestas tardías del USB |
 
 ## Créditos
 
