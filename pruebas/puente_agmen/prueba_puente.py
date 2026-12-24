@@ -376,6 +376,24 @@ def parte_logica():
     revisa(buscar_puerto([bt, esp_pi]) == "/dev/ttyUSB0", "--port auto: encuentra la ESP32 y deja fuera los que no son USB")
     revisa(buscar_puerto([otro, esp_pi]) == "/dev/ttyUSB0", "--port auto: con otro USB, prefiere el chip de la ESP32")
     revisa(buscar_puerto([otro]) == "/dev/ttyACM0", "--port auto: un solo USB, aunque no conozca su chip")
+    # Reinicio por DTR/RTS al abrir (en Linux abrir el puerto no la reinicia): IO0 alto, EN bajo y EN alto
+    from arca9_serial import reiniciar_por_usb
+
+    class Lineas:
+        def __init__(self, falla=False):
+            self.pasos, self.falla = [], falla
+
+        def __setattr__(self, k, v):
+            if k in ("dtr", "rts"):
+                if self.falla:
+                    raise OSError(25, "Inappropriate ioctl for device")   # lo que da un pseudo-terminal
+                self.pasos.append((k, v))
+            object.__setattr__(self, k, v)
+
+    l = Lineas()
+    revisa(reiniciar_por_usb(l) and l.pasos == [("dtr", False), ("rts", True), ("rts", False)],
+           "al abrir, reinicia la ESP32 por DTR/RTS y arranca normal (DTR suelto, RTS sube y baja)", str(l.pasos))
+    revisa(reiniciar_por_usb(Lineas(falla=True)) is False, "un puerto sin DTR/RTS (pseudo-terminal) no truena")
     for puertos, que in (([bt], "sin ningún USB"), ([esp_pi, P(device="COM7", description="CH340", vid=0x1A86, pid=0x7523)],
                                                    "con dos ESP32")):
         try:

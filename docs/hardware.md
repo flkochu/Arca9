@@ -132,7 +132,7 @@ OK1-RETRO listo PCA=ok FB=12 AUX=ok DESC=0 PROTO=3 RESET=encendido SEG=12 DIAG=1
 | `R canal n` | `R canal n media_mV sigma_mV min_mV max_mV`: n lecturas, 0.5 ms entre ellas |
 | `D` | `OK D`: suelta todos los servos |
 | `V` | `V mv0 … mv11`: una lectura de los 12 (-1 = sin lectura) |
-| `?` | `OK1-RETRO listo PCA=ok FB=12 AUX=ok DESC=0 PROTO=3 RESET=encendido SEG=12`. `RESET` = por qué arrancó la última vez (`encendido` también es al abrir el puerto o apretar EN; `voltaje_bajo` = se cayó la alimentación); `SEG` = segundos desde entonces |
+| `?` | `OK1-RETRO listo PCA=ok FB=12 AUX=ok DESC=0 PROTO=3 RESET=encendido SEG=12`. `RESET` = por qué arrancó la última vez (`encendido` también es al apretar EN o cuando `arca9_serial.py` la reinicia por DTR/RTS al abrir el puerto; en Linux abrir el puerto solo no la reinicia; `voltaje_bajo` = se cayó la alimentación); `SEG` = segundos desde entonces |
 | `G canal us_a us_b vel vueltas espera_ms` | Rampa de un servo hecha por la ESP32 (v2). Ver abajo |
 | `S us0 … us11` | `S mv0 … mv11`: los 12 pulsos a la vez y las 12 lecturas (v3). Ver abajo |
 | `T INICIO mascara n` · `K …` · `T CORRER [grabar]` | Trayectoria de varios servos a la vez, con grabación (v3). Ver abajo |

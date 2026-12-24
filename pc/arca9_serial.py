@@ -74,6 +74,24 @@ def buscar_puerto(puertos=None):
                      f"--port:\n{lista}")
 
 
+def reiniciar_por_usb(s):
+    """Reinicia la ESP32 con las líneas DTR y RTS del USB, como el botón EN (lo mismo que hace esptool), y
+    arranca normal (no en modo de programación). Al arrancar, el firmware suelta los servos.
+
+    En Windows, abrir el puerto ya la reiniciaba. En Linux (la Raspberry Pi, 23 dic, nota 09) no: pyserial
+    pone DTR y RTS a la vez, y el circuito de auto-reset de la DevKit no reacciona (llevaba SEG=78 después
+    de abrir). Con esto arranca igual en las dos. Devuelve False si el puerto no tiene esas líneas (un
+    pseudo-terminal, como el arnés de pruebas)."""
+    try:
+        s.dtr = False     # IO0 en alto: arranque normal
+        s.rts = True      # EN en bajo: reinicio
+        time.sleep(0.1)
+        s.rts = False     # EN en alto: arranca
+    except (OSError, ValueError):
+        return False
+    return True
+
+
 class ESP32:
     def __init__(self, port, baud=115200):
         import serial
@@ -89,7 +107,8 @@ class ESP32:
                          "sudo usermod -aG dialout $USER, y luego cierra sesión y vuelve a entrar.")
             raise ErrorESP32(f"no se pudo abrir {port}: {e}\n  ¿Está abierto el Monitor Serie de "
                              f"Arduino u otro programa con ese puerto? Ciérralo.{extra}")
-        time.sleep(2.0)                    # la ESP32 se reinicia al abrir el puerto
+        self.reinicio_usb = reiniciar_por_usb(self.s)   # en Windows y en Linux: arranca con todo suelto
+        time.sleep(2.0)                    # lo que tarda en arrancar
         self.s.reset_input_buffer()
         self.buf = b""
         self.info = self.estado()
