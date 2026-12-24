@@ -144,7 +144,7 @@ def main():
     else:
         from arca9_serial import ESP32, ErrorESP32
         try:
-            esp = ESP32(args.port)        # abrir el puerto reinicia la ESP32: arranca con todo suelto
+            esp = ESP32(args.port)        # ESP32() la reinicia por DTR/RTS: arranca con todo suelto
         except ErrorESP32 as e:
             sys.exit(f"ERROR: {e}")
     print(f"ESP32: {esp.info['linea']}")

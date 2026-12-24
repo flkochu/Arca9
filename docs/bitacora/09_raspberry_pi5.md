@@ -110,6 +110,24 @@ En la Pi quedan `~/Arca9` (el repositorio), `~/arca9-venv` (Python con Agmen) y
 Para Agmen: es la primera vez que corre en una Raspberry Pi de verdad (su capítulo 18 dice que no se
 había probado), aunque solo en una computadora, sin `agmen agent`. No apareció ninguna falla nueva.
 
+## La ESP32 real en la Pi (24 de diciembre, sin mover servos)
+
+La Pi ve la ESP32 principal como `/dev/ttyUSB0` (chip CP2102) y `--port auto` la encuentra sola;
+`brltty` (que en Ubuntu se adueña de los CH340) no estorba. Solo se le preguntó `?`:
+
+```
+OK1-RETRO listo PCA=ok FB=12 AUX=ok DESC=0 PROTO=3 RESET=encendido SEG=78 DIAG=1 NS=0 SMAX=0 LINMAX=1999076 VUELTAMAX=9282 I2CERR=0 I2CCOD=0 I2CMAX=0
+```
+
+- **Abrir el puerto no la reinició** (`SEG=78`: llevaba prendida desde que se conectó). En Windows sí
+  se reiniciaba, y el código contaba con eso para que arrancara con los servos sueltos. En Linux,
+  pyserial pone DTR y RTS a la vez y el circuito de auto-reset de la DevKit no reacciona. Desde ahora
+  `arca9_serial.ESP32()` la reinicia a propósito con DTR/RTS (`reiniciar_por_usb`), igual que el
+  botón EN. `eficiencia_servos.py` y `angulo_real.py` tienen su propia copia vieja y no lo hacen.
+- Linux anotó una vez `cp210x ttyUSB0: failed set request 0x12 status: -110` (una orden al chip USB
+  que no terminó a tiempo). Si se repite: otro cable, o la ESP32 directo a la Pi y no en un hub.
+- `LINMAX` de 2 s: probablemente la primera línea, a medias, al abrir el puerto sin reinicio. Por revisar.
+
 ## Pendientes
 
 - Conectar la ESP32 principal a la Pi: primero solo `--port auto` y `ver_servos.py --revisar`, sin
